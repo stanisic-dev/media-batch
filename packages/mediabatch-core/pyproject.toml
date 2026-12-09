@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "mediabatch-core"
-version = "0.2.0"
+version = "0.3.0"
 description = "GUI-free batch pipeline for images and videos: social-preset resize, WebP/AVIF/JPEG, watermark, EXIF strip, rename patterns, ffmpeg thumbnails and GIFs."
 readme = "README.md"
 requires-python = ">=3.11"

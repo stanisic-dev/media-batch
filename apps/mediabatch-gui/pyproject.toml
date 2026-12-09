@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "mediabatch-gui"
-version = "0.2.0"
+version = "0.3.0"
 description = "PySide6 desktop app for media-batch: drag folders in, pick a pipeline, watch every file go through."
 readme = "README.md"
 requires-python = ">=3.11"

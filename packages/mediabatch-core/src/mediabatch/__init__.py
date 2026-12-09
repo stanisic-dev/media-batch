@@ -1,3 +1,3 @@
 """media-batch core: plan and run batch pipelines over images and videos."""
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
