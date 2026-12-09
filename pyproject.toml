@@ -60,3 +60,6 @@ branch = true
 skip_covered = true
 show_missing = true
 exclude_also = ["if TYPE_CHECKING:", "raise NotImplementedError", "if __name__ == .__main__.:"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["mediabatch", "mediabatch_gui"]
