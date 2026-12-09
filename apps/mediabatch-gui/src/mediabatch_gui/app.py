@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
-from PySide6.QtCore import QCoreApplication
+from PySide6.QtCore import QCoreApplication, QTimer
 from PySide6.QtGui import QFont
 from PySide6.QtWidgets import QApplication
 
@@ -29,6 +30,9 @@ def main(argv: list[str] | None = None) -> int:
     if extra:
         window.add_paths(extra)
     window.show()
+    if os.environ.get("MEDIABATCH_SMOKE"):  # CI: prove the frozen exe starts, then leave
+        QTimer.singleShot(1500, window.close)
+        QTimer.singleShot(1600, app.quit)
     return app.exec()
 
 
