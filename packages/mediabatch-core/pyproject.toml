@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mediabatch-core"
+version = "0.1.0"
+description = "GUI-free batch pipeline for images and videos: social-preset resize, WebP/AVIF/JPEG, watermark, EXIF strip, rename patterns, ffmpeg thumbnails and GIFs."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Stanišić (stanisic-dev)" }]
+dependencies = ["Pillow>=11.3"]
+
+[project.optional-dependencies]
+rembg = ["rembg>=2.0.60", "onnxruntime>=1.19"]
+
+[project.scripts]
+media-batch-cli = "mediabatch.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mediabatch"]

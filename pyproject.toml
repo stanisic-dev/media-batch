@@ -1,0 +1,62 @@
+[project]
+name = "media-batch-workspace"
+version = "0.1.0"
+description = "Workspace root for media-batch: a GUI-free processing core and a PySide6 desktop app."
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Stanišić (stanisic-dev)" }]
+dependencies = ["mediabatch-core", "mediabatch-gui"]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3",
+  "pytest-cov>=5",
+  "pytest-qt>=4.4",
+  "ruff>=0.8",
+  "mypy>=1.13",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["packages/*", "apps/*"]
+
+[tool.uv.sources]
+mediabatch-core = { workspace = true }
+mediabatch-gui = { workspace = true }
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+extend-exclude = ["tools/_demo"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "PTH", "N"]
+ignore = ["N802"]  # Qt overrides use camelCase (dragEnterEvent, paintEvent)
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_ignores = true
+packages = ["mediabatch", "mediabatch_gui"]
+mypy_path = ["packages/mediabatch-core/src", "apps/mediabatch-gui/src"]
+
+[[tool.mypy.overrides]]
+module = ["rembg", "rembg.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["ffmpeg: needs ffmpeg on PATH"]
+qt_api = "pyside6"
+
+[tool.coverage.run]
+source = ["mediabatch", "mediabatch_gui"]
+branch = true
+
+[tool.coverage.report]
+skip_covered = true
+show_missing = true
+exclude_also = ["if TYPE_CHECKING:", "raise NotImplementedError", "if __name__ == .__main__.:"]
