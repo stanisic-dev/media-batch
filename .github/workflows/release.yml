@@ -1,0 +1,122 @@
+name: Release
+
+# A v* tag builds every platform and publishes a GitHub Release.
+# "Run workflow" (workflow_dispatch) builds the same artefacts on any branch without publishing,
+# so the Windows exe can be checked before a tag exists.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Create a draft GitHub Release from this run"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - run: uv sync --all-packages --locked
+      - run: uv run ruff check . && uv run mypy
+      - run: uv run pytest tests/core tests/test_versions.py -q
+
+  build:
+    needs: test
+    name: Build · ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, name: windows-x64, exe: media-batch.exe }
+          - { os: ubuntu-22.04, name: linux-x64, exe: media-batch }
+          - { os: macos-latest, name: macos-arm64, exe: media-batch.app }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - run: uv sync --all-packages --locked
+      - name: PyInstaller
+        run: uv run --with pyinstaller==6.* pyinstaller --noconfirm packaging/media-batch.spec
+      - name: Smoke start (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          QT_QPA_PLATFORM: offscreen
+          MEDIABATCH_SMOKE: "1"
+        run: |
+          $p = Start-Process dist/media-batch.exe -PassThru -Wait
+          if ($p.ExitCode -ne 0) { throw "exit code $($p.ExitCode)" }
+      - name: Package
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          [[ "$GITHUB_REF_TYPE" == "tag" ]] || version="$(uv run python -c 'import mediabatch; print(mediabatch.__version__)')-${GITHUB_SHA::7}"
+          mkdir -p release
+          base="media-batch-${version}-${{ matrix.name }}"
+          case "${{ runner.os }}" in
+            Windows)
+              cp dist/media-batch.exe "release/${base}.exe"
+              mkdir "${base}" && cp dist/media-batch.exe README.md LICENSE "${base}/"
+              7z a "release/${base}.zip" "${base}" > /dev/null ;;
+            macOS)
+              ditto -c -k --keepParent dist/media-batch.app "release/${base}.zip" ;;
+            *)
+              tar -C dist -czf "release/${base}.tar.gz" media-batch ;;
+          esac
+          ls -la release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: media-batch-${{ matrix.name }}
+          path: release/*
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v') || inputs.publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: release
+          merge-multiple: true
+      - name: Checksums
+        run: |
+          cd release
+          sha256sum * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      - name: Release notes from CHANGELOG
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="$version" '$0 ~ "^## \\[" v "\\]" {p=1; next} /^## \[/ {p=0} p' CHANGELOG.md > notes.md
+          {
+            echo
+            echo "### Checksums"
+            echo
+            echo "Windows shows *unknown publisher* because the exe is not code-signed. Compare the SHA-256 below"
+            echo "with \`Get-FileHash media-batch-*.exe\` before you run it."
+            echo
+            echo '```'
+            cat release/SHA256SUMS.txt
+            echo '```'
+          } >> notes.md
+      - uses: softprops/action-gh-release@v2
+        with:
+          draft: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('build-{0}', github.sha) }}
+          name: ${{ startsWith(github.ref, 'refs/tags/v') && format('media-batch {0}', github.ref_name) || format('media-batch build {0}', github.sha) }}
+          body_path: notes.md
+          files: release/*

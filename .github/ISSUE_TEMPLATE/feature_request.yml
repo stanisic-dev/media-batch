@@ -1,0 +1,22 @@
+name: Feature request
+description: A new step, preset, format or workflow
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to get done?
+      description: The batch you run and where the result goes (shop, Instagram, a client folder...).
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How it could work
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: It works offline, on the user's own files (no uploads to a service)
+          required: true

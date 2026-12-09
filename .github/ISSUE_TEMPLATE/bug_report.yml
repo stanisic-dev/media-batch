@@ -1,0 +1,36 @@
+name: Bug report
+description: A file comes out wrong, a step fails, or the app misbehaves
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Drop a folder of 20 HEIC-converted JPGs\n2. Resize: Story 9:16, format AVIF\n3. ..."
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Per-file log
+      description: Select the failing file in the list and paste the log panel.
+      render: text
+  - type: input
+    id: env
+    attributes:
+      label: Version and OS
+      placeholder: media-batch 1.0.0 (exe) on Windows 11 / from source on macOS 15
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How you run it
+      options: [Windows exe, macOS app, Linux binary, from source (uv)]
