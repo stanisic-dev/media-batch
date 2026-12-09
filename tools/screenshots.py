@@ -67,6 +67,36 @@ class Script:
             QTimer.singleShot(ms, lambda: (fn(), self._next()))
 
 
+def montage(folder: Path, dst: Path) -> None:
+    """A strip of real outputs from the dark run: three resized + watermarked images and a GIF frame."""
+    from PIL import Image, ImageDraw
+
+    picks = sorted(folder.rglob("*.webp"))
+    chosen = [p for p in picks if "product" in p.name][:1] + [p for p in picks if "summer" in p.name][:2]
+    chosen += [p for p in picks if "team" in p.name][:1]
+    gifs = sorted(folder.rglob("*.gif"))
+    tiles: list[Image.Image] = []
+    for p in chosen:
+        with Image.open(p) as im:
+            tiles.append(im.convert("RGB").resize((360, 450)))
+    if gifs:
+        with Image.open(gifs[0]) as g:
+            g.seek(min(10, getattr(g, "n_frames", 1) - 1))
+            frame = g.convert("RGB")
+            frame.thumbnail((360, 450))
+            tile = Image.new("RGB", (360, 450), (11, 16, 32))
+            tile.paste(frame, (0, (450 - frame.height) // 2))
+            tiles.append(tile)
+    pad = 24
+    sheet = Image.new("RGB", (pad + len(tiles) * (360 + pad), 450 + 2 * pad), (2, 5, 11))
+    d = ImageDraw.Draw(sheet)
+    for i, t in enumerate(tiles):
+        x = pad + i * (360 + pad)
+        sheet.paste(t, (x, pad))
+        d.rounded_rectangle((x - 1, pad - 1, x + 360, pad + 450), radius=6, outline=(28, 42, 68), width=2)
+    sheet.save(dst)
+
+
 def main() -> None:
     out = Path(sys.argv[1]).resolve()
     clip = "--clip" in sys.argv
@@ -134,6 +164,8 @@ def main() -> None:
     s.then(pace * 2, grab("07-done-light"))
     s.then(pace * 2, lambda: None)
     s.run()
+    if not clip:
+        montage(work / "out", out / "08-outputs.png")
     print(f"screens in {out}; outputs in {work / 'out'}")
 
 
