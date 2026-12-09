@@ -1,6 +1,6 @@
 [project]
 name = "media-batch-workspace"
-version = "0.3.0"
+version = "0.4.0"
 description = "Workspace root for media-batch: a GUI-free processing core and a PySide6 desktop app."
 requires-python = ">=3.11"
 license = { text = "MIT" }
