@@ -617,7 +617,7 @@ wheels = [
 
 [[package]]
 name = "media-batch-workspace"
-version = "0.5.0"
+version = "1.0.0"
 source = { virtual = "." }
 dependencies = [
     { name = "mediabatch-core" },
@@ -650,7 +650,7 @@ dev = [
 
 [[package]]
 name = "mediabatch-core"
-version = "0.5.0"
+version = "1.0.0"
 source = { editable = "packages/mediabatch-core" }
 dependencies = [
     { name = "pillow" },
@@ -672,7 +672,7 @@ provides-extras = ["rembg"]
 
 [[package]]
 name = "mediabatch-gui"
-version = "0.5.0"
+version = "1.0.0"
 source = { editable = "apps/mediabatch-gui" }
 dependencies = [
     { name = "mediabatch-core" },
