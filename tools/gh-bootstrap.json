@@ -1,0 +1,72 @@
+{
+  "labels": [
+    { "name": "core", "color": "1f6feb", "description": "mediabatch-core: steps, planner, runner, CLI" },
+    { "name": "gui", "color": "3fb950", "description": "PySide6 app, widgets, themes" },
+    { "name": "video", "color": "d29922", "description": "ffmpeg thumbnails, GIFs, clips" },
+    { "name": "packaging", "color": "8957e5", "description": "PyInstaller, signing, installers" },
+    { "name": "perf", "color": "f85149", "description": "Throughput, memory, start-up time" },
+    { "name": "docs", "color": "6e7681", "description": "README, ADRs, guides" },
+    { "name": "good first issue", "color": "7ee787", "description": "Small and well defined" }
+  ],
+  "milestones": [
+    { "title": "v1.1 — Pipelines you keep", "description": "Named pipelines, before/after preview, text watermark, HEIC input." },
+    { "title": "v1.2 — Video clips", "description": "Trim + scale to MP4/WebM and contact sheets." },
+    { "title": "v1.3 — Distribution", "description": "Code-signed Windows build, winget manifest, watch-folder CLI." }
+  ],
+  "issues": [
+    {
+      "title": "Save and load named pipelines in the app",
+      "milestone": "v1.1 — Pipelines you keep",
+      "labels": ["gui"],
+      "body": "A pipeline menu in the header: save the current pipeline under a name, pick one, delete one. Stored as the same JSON `Pipeline.to_json()` writes, so the CLI can use them with `--pipeline`."
+    },
+    {
+      "title": "Before / after preview of the first file",
+      "milestone": "v1.1 — Pipelines you keep",
+      "labels": ["gui", "core"],
+      "body": "Run the image steps on a downscaled copy of the first listed file in a worker and show it next to the original in the pipeline column. Debounce while sliders move."
+    },
+    {
+      "title": "Text watermark",
+      "milestone": "v1.1 — Pipelines you keep",
+      "labels": ["core", "gui"],
+      "body": "Text, font, size relative to the image, colour, opacity and corner. Reuse the corner and margin logic of `imageops.watermark`."
+    },
+    {
+      "title": "HEIC input through an optional pillow-heif extra",
+      "milestone": "v1.1 — Pipelines you keep",
+      "labels": ["core", "good first issue"],
+      "body": "Register the opener when the extra is installed and add `.heic`/`.heif` to `IMAGE_EXTS` only then."
+    },
+    {
+      "title": "Short MP4/WebM clips: trim and scale",
+      "milestone": "v1.2 — Video clips",
+      "labels": ["video"],
+      "body": "A video step next to the GIF: start, length, width, codec (H.264 / VP9), CRF. Same atomic write and cancel handling as the other ffmpeg calls."
+    },
+    {
+      "title": "Contact sheet per folder",
+      "milestone": "v1.2 — Video clips",
+      "labels": ["core"],
+      "body": "One JPEG per input folder with a grid of thumbnails and file names, written after the batch."
+    },
+    {
+      "title": "Code-sign the Windows exe",
+      "milestone": "v1.3 — Distribution",
+      "labels": ["packaging"],
+      "body": "Sign in the release workflow (Azure Trusted Signing or an OV certificate) so SmartScreen stops showing an unknown publisher."
+    },
+    {
+      "title": "winget manifest",
+      "milestone": "v1.3 — Distribution",
+      "labels": ["packaging", "docs"],
+      "body": "Publish `stanisic-dev.media-batch` with the release URL and SHA-256 from `SHA256SUMS.txt`."
+    },
+    {
+      "title": "Watch-folder mode in the CLI",
+      "milestone": "v1.3 — Distribution",
+      "labels": ["core"],
+      "body": "`media-batch-cli --watch IN -o OUT --pipeline p.json` processes new files as they appear (stable size for 2 s), using the same planner so names never collide."
+    }
+  ]
+}
