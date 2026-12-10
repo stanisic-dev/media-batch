@@ -43,7 +43,9 @@ jobs:
         id: ffmpeg
         continue-on-error: true  # the ffmpeg tests skip themselves when it is missing
       - run: uv sync --all-packages --locked
-      - run: uv run pytest tests/core tests/test_versions.py -q
+      # The core suite never touches Qt; without this pytest-qt imports QtGui
+      # at start-up and needs libEGL, which the ubuntu image does not ship.
+      - run: uv run pytest tests/core tests/test_versions.py -q -p no:pytestqt
 
   gui:
     name: GUI (xvfb) + coverage

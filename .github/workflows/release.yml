@@ -27,7 +27,7 @@ jobs:
           enable-cache: true
       - run: uv sync --all-packages --locked
       - run: uv run ruff check . && uv run mypy
-      - run: uv run pytest tests/core tests/test_versions.py -q
+      - run: uv run pytest tests/core tests/test_versions.py -q -p no:pytestqt
 
   build:
     needs: test

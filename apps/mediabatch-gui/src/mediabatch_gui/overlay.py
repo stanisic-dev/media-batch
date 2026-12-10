@@ -145,13 +145,26 @@ class ConfirmOverlay(QWidget):
         if e.key() == Qt.Key.Key_Escape:
             self.close_overlay()
         elif e.key() == Qt.Key.Key_Tab:
-            (self.ok_btn if self.cancel_btn.hasFocus() else self.cancel_btn).setFocus()
+            self._cycle_focus()
         else:
             super().keyPressEvent(e)
 
     def focusNextPrevChild(self, _next: bool) -> bool:
-        (self.ok_btn if self.cancel_btn.hasFocus() else self.cancel_btn).setFocus()
+        self._cycle_focus()
         return True
+
+    def focused_button(self) -> QWidget | None:
+        """The dialog button that holds (or will hold) keyboard focus.
+
+        ``hasFocus()`` is only true while the top-level window is active; the
+        window's focus widget is tracked even when it is not (e.g. a
+        background window or a headless X server without a window manager).
+        """
+        w = self.window().focusWidget() if self.window() else None
+        return w if w in (self.ok_btn, self.cancel_btn) else None
+
+    def _cycle_focus(self) -> None:
+        (self.ok_btn if self.focused_button() is self.cancel_btn else self.cancel_btn).setFocus()
 
 
 class Toast(QFrame):

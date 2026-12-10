@@ -114,8 +114,11 @@ def test_overlay_escape_and_backdrop_close(window: MainWindow, make_img, qtbot, 
     assert not window.overlay.is_open
     assert window.model.rowCount() == 1
     window._clear_clicked()
+    assert window.overlay.focused_button() is window.overlay.cancel_btn
     qtbot.keyClick(window.overlay, Qt.Key.Key_Tab)
-    assert window.overlay.ok_btn.hasFocus() or window.overlay.cancel_btn.hasFocus()
+    assert window.overlay.focused_button() is window.overlay.ok_btn
+    qtbot.keyClick(window.overlay, Qt.Key.Key_Tab)
+    assert window.overlay.focused_button() is window.overlay.cancel_btn
     qtbot.mouseClick(
         window.overlay,
         Qt.MouseButton.LeftButton,
