@@ -1,11 +1,27 @@
+<!-- media-batch · README styled per stanisic-dev README-STYLE.md -->
+<p align="center">
+  <a href="https://github.com/stanisic-dev/media-batch">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/media/banner-dark.png">
+      <source media="(prefers-color-scheme: light)" srcset="docs/media/banner-light.png">
+      <img alt="media-batch — Batch media processing desktop app" src="docs/media/banner-dark.png" width="100%">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/stanisic-dev/media-batch/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/stanisic-dev/media-batch/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square"></a>
+  <a href="https://github.com/stanisic-dev/media-batch/releases"><img alt="Release" src="https://img.shields.io/github/v/release/stanisic-dev/media-batch?style=flat-square&color=ff8a3d"></a>
+  <a href="https://github.com/stanisic-dev/media-batch"><img alt="Python" src="https://img.shields.io/badge/Python-3.11%2B-3776ab?style=flat-square&logo=python&logoColor=white"></a>
+  <a href="https://github.com/stanisic-dev/media-batch"><img alt="Python 3.11–3.13" src="https://img.shields.io/badge/python-3.11%E2%80%933.13-3776ab?style=flat-square"></a>
+  <a href="https://github.com/stanisic-dev/media-batch"><img alt="PySide6" src="https://img.shields.io/badge/Qt-PySide6-41cd52?style=flat-square"></a>
+  <a href="https://github.com/stanisic-dev/media-batch"><img alt="Windows · macOS · Linux" src="https://img.shields.io/badge/desktop-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-0e2138?style=flat-square"></a>
+</p>
+
 # media-batch
 
-[![CI](https://github.com/stanisic-dev/media-batch/actions/workflows/ci.yml/badge.svg)](https://github.com/stanisic-dev/media-batch/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/stanisic-dev/media-batch)](https://github.com/stanisic-dev/media-batch/releases)
-![Python 3.11–3.13](https://img.shields.io/badge/python-3.11%E2%80%933.13-3776ab)
-![PySide6](https://img.shields.io/badge/Qt-PySide6-41cd52)
-![Windows · macOS · Linux](https://img.shields.io/badge/desktop-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-0e2138)
-![License: MIT](https://img.shields.io/badge/license-MIT-green)
+**Batch media processing desktop app**
 
 A desktop app that takes a folder of photos and clips and turns it into files that are ready to post: resized to
 the social formats, converted to WebP, AVIF or JPEG, watermarked with your logo, stripped of GPS and camera data,
@@ -13,6 +29,10 @@ renamed by a pattern, with a poster frame and a GIF preview for every video. Dra
 press **Run batch**, and watch every file go through on its own row.
 
 It runs as a single `media-batch.exe` on Windows, and from source on macOS and Linux.
+
+<p align="center">
+  <a href="https://github.com/stanisic-dev/media-batch/releases/latest"><img alt="Download the latest release" src="https://img.shields.io/badge/%E2%AC%87%20%20Download-latest%20release-ff5a1f?style=for-the-badge"></a>
+</p>
 
 ![media-batch — a 22-file batch from drop to done, then the same in the light theme](docs/media/hero.gif)
 
@@ -164,6 +184,26 @@ a Linux binary and a macOS app, and attaches them with `SHA256SUMS.txt` to a Git
 Python 3.11+, PySide6 (Qt 6), Pillow (WebP, AVIF), ffmpeg, optional rembg/onnxruntime · uv workspace · pytest,
 pytest-qt, coverage · ruff, mypy strict · PyInstaller · GitHub Actions.
 
+## Project structure
+
+```text
+apps/mediabatch-gui/
+packages/mediabatch-core/
+packaging/entry.py
+packaging/media-batch.ico
+packaging/media-batch.png
+packaging/media-batch.spec
+packaging/version.txt
+pyproject.toml
+tests/conftest.py
+tests/core/
+tests/gui/
+tests/test_versions.py
+tools/make_demo_media.py
+tools/make_icon.py
+tools/screenshots.py
+```
+
 ## Limits
 
 - Not code-signed yet (see above); no installer, the exe is portable.
@@ -178,3 +218,10 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), the [milestones](docs/milestones.md) and
 Security reports: [SECURITY.md](SECURITY.md).
 
 MIT © Stanišić ([stanisic-dev](https://github.com/stanisic-dev))
+
+---
+
+<p align="center">
+  <a href="https://github.com/stanisic-dev"><img alt="stanisic-dev" src="docs/media/banner-mark.svg" width="28" height="28"></a><br>
+  <sub>Part of the <a href="https://github.com/stanisic-dev"><b>stanisic-dev</b></a> portfolio · built by Stanišić in Belgrade · <a href="mailto:stanisic.dev@gmail.com">stanisic.dev@gmail.com</a></sub>
+</p>
