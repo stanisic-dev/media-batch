@@ -6,8 +6,26 @@ from collections.abc import Iterable
 from enum import StrEnum
 from pathlib import Path
 
-IMAGE_EXTS = frozenset({".jpg", ".jpeg", ".png", ".webp", ".avif", ".bmp", ".tif", ".tiff", ".gif"})
+_BASE_IMAGE_EXTS = frozenset({".jpg", ".jpeg", ".png", ".webp", ".avif", ".bmp", ".tif", ".tiff", ".gif"})
+_HEIF_EXTS = frozenset({".heic", ".heif"})
 VIDEO_EXTS = frozenset({".mp4", ".mov", ".m4v", ".mkv", ".webm", ".avi"})
+
+
+def register_heif() -> frozenset[str]:
+    """Register Pillow's HEIC/HEIF opener and return the extensions it makes readable, or an empty set.
+
+    Pillow cannot open a HEIC file on its own, so without the optional `heif` extra these extensions stay out of
+    discovery instead of collecting files that would fail later in the batch.
+    """
+    try:
+        from pillow_heif import register_heif_opener
+    except ImportError:
+        return frozenset()
+    register_heif_opener()
+    return _HEIF_EXTS
+
+
+IMAGE_EXTS = _BASE_IMAGE_EXTS | register_heif()
 
 
 class Kind(StrEnum):

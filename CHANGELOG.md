@@ -5,6 +5,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Core: `.heic` and `.heif` are read as image input through the optional `heif` extra (pillow-heif). Without the
+  extra the extensions stay out of discovery, so a batch never collects a file it cannot open.
+
 ## [1.0.0] - 2026-12-09
 
 ### Added

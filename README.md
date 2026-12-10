@@ -82,6 +82,7 @@ uv run media-batch
 ```
 
 Background removal: `uv sync --all-packages --extra rembg` (downloads onnxruntime; the model is fetched on first use).
+HEIC input: `uv sync --all-packages --extra heif` (installs pillow-heif; without it `.heic`/`.heif` are not collected).
 
 ### Without the window
 
@@ -161,14 +162,16 @@ a Linux binary and a macOS app, and attaches them with `SHA256SUMS.txt` to a Git
 
 ## Tech
 
-Python 3.11+, PySide6 (Qt 6), Pillow (WebP, AVIF), ffmpeg, optional rembg/onnxruntime · uv workspace · pytest,
+Python 3.11+, PySide6 (Qt 6), Pillow (WebP, AVIF), ffmpeg, optional rembg/onnxruntime and pillow-heif for HEIC · uv workspace · pytest,
 pytest-qt, coverage · ruff, mypy strict · PyInstaller · GitHub Actions.
 
 ## Limits
 
 - Not code-signed yet (see above); no installer, the exe is portable.
 - ffmpeg is not bundled. Without it, videos are listed as failed with a clear reason; images work normally.
-- No HEIC input yet, and no video trimming — both are on the [roadmap](ROADMAP.md).
+- No video trimming yet — it is on the [roadmap](ROADMAP.md).
+- HEIC and HEIF input needs the optional `heif` extra. Dropping a folder and the CLI pick those files up; the app's
+  *Add files* dialog filter does not list them yet.
 - The exe leaves out background removal to stay small; it is available when running from source with the extra.
 - Colour management is simple: ICC profiles are kept or dropped, not converted.
 
